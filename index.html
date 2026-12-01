@@ -147,7 +147,7 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
 .chip:hover{border-color:var(--ink);transform:translateY(-1px)}
 .chip:active{transform:scale(.97)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.ilist{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.ilist{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
 .itab{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px 18px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:transparent;cursor:pointer;transition:background .25s,opacity .3s,transform .25s var(--ease),border-color .25s}
 .itab .n{font-family:var(--mono);font-size:.74rem;color:var(--ink-3);display:flex;justify-content:space-between;align-items:center}
 .itab .t{font-weight:650;font-size:1.04rem;line-height:1.25}
@@ -181,6 +181,11 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
 .details{padding:clamp(24px,2.8vw,40px);display:flex;flex-direction:column}
 .details h3{font-size:clamp(1.6rem,2.2vw,2rem);margin:8px 0 6px}
 .details .tag{font-weight:600;color:var(--ink-2);margin-bottom:20px}
+.details .hl{border-left:3px solid var(--teal);background:var(--paper-2);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:14px 16px;margin:-6px 0 20px}
+.details .hl b{display:block;font-weight:650;margin-bottom:4px}
+.details .hl p{color:var(--ink-2);font-size:.92rem;margin:0}
+.itab .feat{font-style:normal;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-left:auto;margin-right:8px}
+.itab[aria-selected="true"] .feat{color:var(--sage)}
 .seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper-2);align-self:flex-start;margin-bottom:20px}
 .seg button{min-height:38px;padding:0 16px;border-radius:999px;border:0;background:transparent;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--ink-2);transition:background .25s,color .25s}
 .seg button:hover{color:var(--ink)}
@@ -495,7 +500,7 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="code" style="margin-bottom:14px">PATIENT-SPECIFIC IMPLANTS · 05 SYSTEMS</p>
+        <p class="code" style="margin-bottom:14px">PATIENT-SPECIFIC IMPLANTS · 06 SYSTEMS</p>
         <h2 id="imp-h" style="max-width:13ch">One patient. One design. One fit.</h2>
       </div>
       <p>For severe bone loss, tumour resection, revision surgery, congenital deformity and post-traumatic defects. Pick a case type to see which implants answer it.</p>
@@ -507,7 +512,7 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
       <div class="ilist" id="ilist" role="tablist" aria-label="Implants"></div>
       <div class="stage" id="stage" role="tabpanel" aria-live="polite">
         <div class="viewer" id="viewer">
-          <img class="cur" id="vimg" src="img/cranial-light.webp" alt="" width="1200" height="900">
+          <img class="cur" id="vimg" src="img/maxillary-front.webp" alt="" width="900" height="1000">
           <span class="zoom-hint" aria-hidden="true">Hover to inspect</span>
           <div class="thumbs" id="thumbs"></div>
           <div class="nav-arrows">
@@ -596,7 +601,7 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
       <thead><tr><th scope="col">Material</th><th scope="col">Standard</th><th scope="col">Where it is used</th></tr></thead>
       <tbody>
         <tr data-m="cranial tmj pelvic"><td>Ti-6Al-4V ELI (wrought)</td><td>ASTM F136 · ISO 5832-3</td><td>Cranial plates, fixation, condylar components, pelvic constructs</td></tr>
-        <tr data-m="acetabular pelvic"><td>Ti-6Al-4V ELI (powder bed fusion)</td><td>ASTM F3001</td><td>Patient-matched implants and porous lattice structures</td></tr>
+        <tr data-m="maxillary acetabular pelvic"><td>Ti-6Al-4V ELI (powder bed fusion)</td><td>ASTM F3001</td><td>Patient-matched implants and porous lattice structures</td></tr>
         <tr data-m="cranial"><td>Commercially pure titanium</td><td>ASTM F67 · Grades 2 / 4</td><td>Cranial mesh</td></tr>
         <tr data-m="tmj"><td>Cobalt-chromium-molybdenum</td><td>ASTM F75 · ASTM F1537</td><td>TMJ condylar components and bearing surfaces</td></tr>
         <tr data-m="cranial"><td>Implant-grade PEEK</td><td>ASTM F2026</td><td>Cranial implants and radiolucent components</td></tr>
@@ -685,6 +690,7 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
         <div class="f full"><label for="fimp">Implant</label>
           <select id="fimp" name="implant">
             <option value="Not sure yet">Not sure yet</option>
+            <option>Maxillary implant</option>
             <option>Cranial implant</option>
             <option>TMJ prosthesis</option>
             <option>Acetabular cup</option>
@@ -774,7 +780,16 @@ if (!RM) { addEventListener('scroll', lightWords, {passive:true}); lightWords();
 
 /* implant data */
 const IMPLANTS = [
- {id:'cranial', code:'PSI · 01', name:'Cranial implant', short:'Patient-matched cranioplasty',
+ {id:'maxillary', code:'PSI · 01', name:'Maxillary implant', short:'Integrated abutments', feature:true,
+  hl:['Abutments built into the implant','The screw-retained abutment posts are printed in one piece with the framework, so no separate abutments, multi-unit adaptors or angled connectors are needed. That means fewer parts to order, fewer interfaces to loosen, and a shorter path to the prosthesis.'],
+  tag:'Fixed teeth on an atrophic maxilla, with the abutments already in place.',
+  body:"Patient-specific subperiosteal implants for the severely resorbed maxilla. Designed from the patient's CT, the titanium framework sits on the zygomatic buttress and nasal crest, with screw holes planned into the best available bone and a lattice body that keeps the profile light. The prosthetic abutments come out of the same build as the framework, positioned to the planned restoration, so the bridge screws straight on.",
+  specs:[['Design input','CT · DICOM · prosthetic plan'],['Abutments','Integrated, screw-retained, positioned to the restoration'],['Extra components','None: no separate abutments or multi-unit adaptors'],['Fixation','Screw holes planned into zygomatic buttress and nasal crest'],['Body','Lattice framework, low profile'],['Sides','Unilateral · bilateral'],['Delivered with','Printed maxilla model'],['Approval','Surgeon design freeze before release']],
+  materials:'Ti-6Al-4V ELI (powder bed fusion)', standards:'ASTM F3001 · ASTM F136',
+  ind:'Severe maxillary atrophy, failed conventional or zygomatic implants, post-resection maxillary defects, cases where grafting is not an option.',
+  tags:['boneloss','tumour','revision'],
+  imgs:[['maxillary-front','Bilateral titanium maxillary implants with integrated abutments on a printed skull model'],['maxillary-model','Lattice maxillary implant seated on a printed maxilla model']]},
+ {id:'cranial', code:'PSI · 02', name:'Cranial implant', short:'Patient-matched cranioplasty',
   tag:"Contour restored to the patient's own skull geometry.",
   body:"Cranioplasty implants designed from the patient's CT data to restore skull contour after decompressive craniectomy, trauma or tumour resection. The defect margin is modelled directly from the scan, so the implant seats against the bone edge without intra-operative shaping.",
   specs:[['Design input','CT · DICOM'],['Thickness','1.0 – 3.0 mm'],['Perforation','Drainage and fixation holes, planned'],['Fixation','Low-profile plates and screws, supplied'],['Delivered with','Printed skull model'],['Approval','Surgeon design freeze before release']],
@@ -782,7 +797,7 @@ const IMPLANTS = [
   ind:'Post-decompressive craniectomy, traumatic skull defects, tumour resection defects, congenital defects.',
   tags:['tumour','trauma','congenital'],
   imgs:[['cranial-light','Titanium mesh cranial implant seated on a printed skull model'],['cranial-views','Cranial implant on a skull model, four angles']]},
- {id:'tmj', code:'PSI · 02', name:'TMJ prosthesis', short:'Total joint replacement',
+ {id:'tmj', code:'PSI · 03', name:'TMJ prosthesis', short:'Total joint replacement',
   tag:'A joint built for one mandible.',
   body:"Two-component total temporomandibular joint replacement designed from the patient's CT data: a fossa component articulating against a condylar ramus component fixed to the mandible. Both are contoured to the patient's own bone, so screw trajectories and seating are planned rather than found on the table.",
   specs:[['Design input','CT · DICOM'],['Fossa component','UHMWPE on titanium backing'],['Condylar component','Co-Cr-Mo · titanium alloy'],['Fixation','2.0 / 2.7 mm screws, trajectories planned'],['Sides','Unilateral · bilateral'],['Delivered with','Printed mandible and skull base model, positioning guides'],['Approval','Surgeon design freeze before release']],
@@ -790,7 +805,7 @@ const IMPLANTS = [
   ind:'Ankylosis, degenerative joint disease, condylar resection, failed previous reconstruction, severe internal derangement.',
   tags:['revision','joint'],
   imgs:[['tmj','Custom TMJ prosthesis mounted on a printed mandible and skull base']]},
- {id:'acetabular', code:'PSI · 03', name:'Acetabular cup', short:'Custom acetabular reconstruction',
+ {id:'acetabular', code:'PSI · 04', name:'Acetabular cup', short:'Custom acetabular reconstruction',
   tag:'Fixation where the host bone is gone.',
   body:'Custom acetabular components, including triflange designs with iliac, ischial and pubic fixation, for severe bone loss and pelvic discontinuity where a hemispherical revision shell cannot hold. Screw holes go into the remaining host bone identified on the scan, and the bone-contacting surface carries a porous lattice for osseointegration.',
   specs:[['Design input','CT · DICOM'],['Configuration','Custom hemispherical · triflange'],['Bone interface','Porous lattice structure'],['Screw holes','Planned into remaining host bone'],['Bearing','UHMWPE · ceramic liner options'],['Defect classes','Paprosky II – III, pelvic discontinuity'],['Delivered with','Printed hemipelvis model, trial component, guides']],
@@ -798,7 +813,7 @@ const IMPLANTS = [
   ind:'Revision arthroplasty with severe acetabular bone loss, pelvic discontinuity, failed prior reconstruction, tumour resection.',
   tags:['revision','boneloss','tumour'],
   imgs:[['acetabular-triflange','Custom titanium triflange acetabular component','c'],['acetabular-lattice','Porous lattice acetabular cups','c']]},
- {id:'pelvic', code:'PSI · 04', name:'Custom pelvic implant', short:'Pelvic and periacetabular',
+ {id:'pelvic', code:'PSI · 05', name:'Custom pelvic implant', short:'Pelvic and periacetabular',
   tag:'Reconstruction where standard trays end.',
   body:"Patient-matched plates and reconstruction constructs for complex pelvic and periacetabular defects: tumour resection, malunion, and fractures whose geometry no pre-contoured plate follows. Each implant is designed against the patient's anatomy and verified case by case before release.",
   specs:[['Design input','CT · DICOM'],['Geometry','Patient-matched to defect'],['Bone interface','Porous lattice where required'],['Fixation','Multi-directional locking, trajectories planned'],['Verification','Case-specific design verification'],['Delivered with','Printed pelvis model, cutting and drill guides'],['Approval','Surgeon design freeze before release']],
@@ -806,7 +821,7 @@ const IMPLANTS = [
   ind:'Pelvic tumour resection and reconstruction, complex acetabular fractures, pelvic malunion, periacetabular defects.',
   tags:['tumour','trauma','boneloss'],
   imgs:[['pelvic','Printed trial model of a patient-matched pelvic implant']]},
- {id:'jig', code:'PSI · 05', name:'Mandibular cutting jig', short:'Patient-matched resection guides',
+ {id:'jig', code:'PSI · 06', name:'Mandibular cutting jig', short:'Patient-matched resection guides',
   tag:'The plan, transferred to the field.',
   body:"Patient-matched cutting and drilling guides that carry the virtual surgical plan into the operating field. They seat on the patient's own bone in one position only, so the planned osteotomy is reproduced rather than estimated. Supplied for mandibular resection and reconstruction, including fibula harvest guides for free-flap cases.",
   specs:[['Design input','CT · DICOM · virtual surgical plan'],['Features','Cut slots · drill sleeves · plate positioning'],['Seating','Bone-referenced, single-position fit'],['Set','Mandibular resection, fibula harvest and positioning guides'],['Delivered with','Printed mandible model, reconstruction plate where required'],['Supply','Sterile-ready'],['Approval','Surgeon design freeze before release']],
@@ -825,7 +840,7 @@ const arrow = '<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentCo
 IMPLANTS.forEach((im, i) => {
   const b = document.createElement('button');
   b.className = 'itab'; b.setAttribute('role','tab'); b.id = 'tab-' + im.id; b.setAttribute('aria-controls','stage');
-  b.innerHTML = `<span class="n">0${i+1}${arrow}</span><span class="t">${im.name}<small>${im.short}</small></span>`;
+  b.innerHTML = `<span class="n">0${i+1}${im.feature?'<em class="feat">Featured</em>':''}${arrow}</span><span class="t">${im.name}<small>${im.short}</small></span>`;
   b.addEventListener('click', () => select(i, true));
   ilist.appendChild(b);
 });
@@ -860,6 +875,7 @@ function select(i, user){
       <span class="code">${im.code}</span>
       <h3>${im.name}</h3>
       <p class="tag">${im.tag}</p>
+      ${im.hl?`<div class="hl"><b>${im.hl[0]}</b><p>${im.hl[1]}</p></div>`:''}
       <div class="seg" role="tablist" aria-label="${im.name} details">
         <button role="tab" aria-selected="true" data-p="ov">Overview</button>
         <button role="tab" aria-selected="false" data-p="sp">Specification</button>
