@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novassea | Patient-specific implants designed from CT, India</title>
-<meta name="description" content="Novassea designs patient-specific subperiosteal dental implants, mandibular and maxillofacial reconstruction, plus cranial, TMJ, acetabular and pelvic implants and mandibular cutting guides from the patient's own CT data, for hospitals across India.">
+<meta name="description" content="Novassea designs patient-specific subperiosteal dental implants, maxillofacial reconstruction, plus cranial, TMJ, acetabular and pelvic implants and mandibular cutting guides from the patient's own CT data, for hospitals across India.">
 <link rel="canonical" href="https://novassea.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://novassea.com/">
 <meta property="og:title" content="Novassea | Patient-specific implants">
-<meta property="og:description" content="Subperiosteal dental implants and mandibular and maxillofacial reconstruction, plus cranial, TMJ, acetabular and pelvic reconstruction, designed from the patient's own scan. One patient, one design, one fit.">
+<meta property="og:description" content="Subperiosteal dental implants and maxillofacial reconstruction, plus cranial, TMJ, acetabular and pelvic reconstruction, designed from the patient's own scan. One patient, one design, one fit.">
 <meta property="og:image" content="img/subperiosteal-hero.webp">
 <meta name="theme-color" content="#22383A">
 <link rel="icon" href="img/icon.png">
@@ -234,19 +234,46 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
 .process{padding:clamp(96px,13vh,140px) 0}
 .proc{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);margin-top:56px}
 .proc-visual{position:sticky;top:110px;height:min(64vh,580px);border-radius:var(--r);overflow:hidden;background:var(--night)}
-.proc-visual figure{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
-.proc-visual figure.on{opacity:1}
-.proc-visual figure.contain img{object-fit:contain}
-.proc-visual figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.6s var(--ease)}
-.proc-visual figure.on img{transform:scale(1)}
-.proc-visual .blue img{filter:grayscale(1) contrast(1.1) brightness(1.05)}
-.proc-visual .blue::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(24,119,149,.55);mix-blend-mode:multiply}
-.proc-visual .blue::after{content:"";position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:32px 32px}
-.proc-visual .blue svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-.proc-visual .blue svg .draw{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.6s var(--ease) .3s}
-.proc-visual .blue.on svg .draw{stroke-dashoffset:0}
-.proc-visual .blue svg text{font-family:var(--mono);font-size:13px;fill:#fff;letter-spacing:.04em;opacity:0;transition:opacity .6s ease 1.2s}
-.proc-visual .blue.on svg text{opacity:1}
+.proc-visual{display:grid;place-items:center;background:radial-gradient(70% 60% at 55% 45%,#1f2a2b,var(--night))}
+.pv-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(120,200,225,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(120,200,225,.10) 1px,transparent 1px);background-size:28px 28px;transition:opacity .8s}
+.pv-obj{position:relative;width:min(66%,calc(min(64vh,580px)*.72));aspect-ratio:726/704;margin-top:56px;transition:transform 1.1s var(--ease)}
+.pv-obj>img,.pv-pl,.pv-pl img{position:absolute;inset:0;width:100%;height:100%}
+.pv-skull{transition:filter .9s ease,opacity .9s ease,transform 1.1s var(--ease)}
+.pv-pl{transition:transform 1.2s var(--ease),opacity .8s ease,filter .9s ease}
+.pv-plate{transition:filter .9s ease}
+.pv-fit{opacity:0;transition:opacity .6s ease}
+.pv-laser{position:absolute;left:0;width:92%;top:79%;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#ffd38a 20%,#fff 50%,#ffd38a 80%,transparent);box-shadow:0 0 14px 3px rgba(255,190,110,.65)}
+.pv-scan{position:absolute;left:-6%;right:-6%;top:0;height:2px;opacity:0;background:linear-gradient(90deg,transparent,#7fd8f0,transparent);box-shadow:0 0 18px 4px rgba(127,216,240,.5)}
+.pv-tag{position:absolute;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;color:#bfeaf6;background:rgba(19,23,22,.7);border:1px solid rgba(127,216,240,.45);padding:5px 9px;border-radius:999px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s var(--ease)}
+.pv-tag.t1{left:-8%;top:60%}.pv-tag.t2{right:-12%;top:12%}.pv-tag.t3{left:-6%;top:2%}
+.pv-cap{position:absolute;left:20px;right:20px;bottom:22px;z-index:3;height:1.4em;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;color:var(--sand)}
+.pv-cap span{position:absolute;left:0;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s var(--ease)}
+/* 0 scan */
+[data-s="0"] .pv-skull,[data-s="1"] .pv-skull{filter:grayscale(1) brightness(1.1) contrast(1.15) sepia(1) hue-rotate(150deg) saturate(2.6);opacity:.9}
+[data-s="0"] .pv-pl{opacity:0;transform:translateY(-26%)}
+[data-s="0"] .pv-scan{animation:pvscan 2.4s ease-in-out infinite}
+@keyframes pvscan{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}
+/* 1 design */
+[data-s="1"] .pv-pl{transform:translate(3%,-13%) rotate(-6deg)}
+[data-s="1"] .pv-plate{filter:grayscale(1) invert(1) brightness(1.5) sepia(1) hue-rotate(150deg) saturate(4) drop-shadow(0 0 6px rgba(127,216,240,.8));opacity:.9}
+[data-s="1"] .pv-tag{opacity:1;transform:none}
+[data-s="1"] .pv-tag.t2{transition-delay:.25s}[data-s="1"] .pv-tag.t3{transition-delay:.5s}
+/* 2 manufacture */
+[data-s="2"] .pv-grid{opacity:.35}
+[data-s="2"] .pv-skull{opacity:.08;filter:grayscale(1)}
+[data-s="2"] .pv-pl{transform:translate(8%,2%) scale(1.06)}
+[data-s="2"] .pv-plate{animation:pvbuild 2.4s cubic-bezier(.4,0,.2,1) both}
+[data-s="2"] .pv-laser{animation:pvlaser 2.4s cubic-bezier(.4,0,.2,1) both}
+@keyframes pvbuild{from{clip-path:inset(79% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pvlaser{0%{top:79%;opacity:1}92%{opacity:1}100%{top:2%;opacity:0}}
+/* 3 supply */
+[data-s="3"] .pv-grid,[data-s="4"] .pv-grid{opacity:0}
+[data-s="3"] .pv-pl{transform:translate(7%,-15%) rotate(-9deg) scale(1.04);filter:drop-shadow(0 40px 26px rgba(0,0,0,.6))}
+[data-s="3"] .pv-obj{transform:perspective(1200px) rotateY(-10deg)}
+/* 4 surgery */
+[data-s="4"] .pv-pl{transform:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+[data-s="4"] .pv-fit{opacity:1;transition-delay:1s}
+[data-s="0"] .pv-cap span:nth-child(1),[data-s="1"] .pv-cap span:nth-child(2),[data-s="2"] .pv-cap span:nth-child(3),[data-s="3"] .pv-cap span:nth-child(4),[data-s="4"] .pv-cap span:nth-child(5){opacity:1;transform:none}
 .proc-count{position:absolute;left:20px;top:20px;z-index:3;font-family:var(--mono);font-size:.8rem;color:#fff;background:rgba(19,23,22,.55);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px}
 .proc-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15);z-index:3}
 .proc-bar i{display:block;height:100%;width:20%;background:var(--sand);transition:width .6s var(--ease)}
@@ -398,9 +425,9 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
   .hero .facts div{padding:12px 0;border-top:1px solid var(--night-line)}
   .scroll-cue{display:none}
   .proc{grid-template-columns:1fr}
-  .proc-visual{display:none}
-  .step{opacity:1;min-height:0;padding-bottom:34px}
-  .step img{display:block;border-radius:var(--r);aspect-ratio:16/10;object-fit:cover;width:100%;margin-top:8px}
+  .proc-visual{top:58px;height:40vh;z-index:2;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+  .pv-tag{display:none}
+  .step{min-height:52vh;padding-bottom:34px}
   .mfg-grid,.contact-grid{grid-template-columns:1fr}
   .mfg-photo{position:static}
   .q-grid{grid-template-columns:1fr}
@@ -596,22 +623,19 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
     <p class="code" style="margin-bottom:14px">HOW WE WORK</p>
     <h2 id="proc-h">From scan to surgery, coordinated case by case.</h2>
     <div class="proc">
-      <div class="proc-visual" id="procVisual" aria-hidden="true">
+      <div class="proc-visual" id="procVisual" data-s="0" aria-hidden="true">
         <span class="proc-count" id="procCount">01 / 05</span>
-        <figure class="on contain"><img src="img/ct-scan.webp" alt="" loading="lazy"></figure>
-        <figure class="blue">
-          <img src="img/acetabular-triflange.webp" alt="" loading="lazy">
-          <svg viewBox="0 0 634 476" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="1.4">
-            <circle class="draw" cx="318" cy="200" r="78" stroke-dasharray="6 6"/>
-            <path class="draw" d="M318 100v-40M318 300v40M206 200h-50M430 200h50"/>
-            <path class="draw" d="M390 145l56-54h84"/><text x="530" y="82" text-anchor="end">Host bone contact</text>
-            <path class="draw" d="M250 300l-62 70h-80"/><text x="108" y="394">Planned screw trajectory</text>
-            <path class="draw" d="M400 262l52 66h78"/><text x="530" y="352" text-anchor="end">Porous lattice</text>
-          </svg>
-        </figure>
-        <figure><img src="img/cnc.webp" alt="" loading="lazy"></figure>
-        <figure><img src="img/cranial-mesh.webp" alt="" loading="lazy"></figure>
-        <figure><img src="img/cranial-dark.webp" alt="" loading="lazy"></figure>
+        <div class="pv-grid"></div>
+        <div class="pv-obj">
+          <img class="pv-skull" src="img/cranial-skull.webp" alt="" width="726" height="704" loading="lazy">
+          <div class="pv-pl"><img class="pv-plate" src="img/cranial-plate.webp" alt="" width="726" height="704" loading="lazy"><i class="pv-laser"></i></div>
+          <img class="pv-fit" src="img/cranial-fitted.webp" alt="" width="726" height="704" loading="lazy">
+          <i class="pv-scan"></i>
+          <span class="pv-tag t1">Defect margin traced from CT</span>
+          <span class="pv-tag t2">Fixation points planned</span>
+          <span class="pv-tag t3">Contour mirrored from healthy side</span>
+        </div>
+        <p class="pv-cap"><span>CT reconstruction · defect mapped</span><span>Implant designed to the defect margin</span><span>Built layer by layer in titanium</span><span>Delivered with a printed skull model</span><span>Seated on the patient's own anatomy</span></p>
         <div class="proc-bar"><i id="procBar"></i></div>
       </div>
       <div>
@@ -755,7 +779,7 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
           <select id="fimp" name="implant">
             <option value="Not sure yet">Not sure yet</option>
             <option>Subperiosteal dental implant</option>
-            <option>Mandibular &amp; maxillofacial reconstruction</option>
+            <option>Maxillofacial reconstruction</option>
             <option>Cranial implant</option>
             <option>TMJ prosthesis</option>
             <option>Acetabular cup</option>
@@ -854,7 +878,7 @@ const IMPLANTS = [
   ind:'Severe jaw bone atrophy, edentulous patients unsuited to conventional dental implants, failed conventional or zygomatic implants, post-resection defects, cases where bone grafting is not an option.',
   tags:['dental','boneloss','tumour','revision'],
   imgs:[['maxillary-front','Bilateral titanium subperiosteal dental implants on a printed skull model'],['maxillary-model','Lattice subperiosteal dental implant seated on a printed jaw model']]},
- {id:'maxfac', code:'PSI · 02', name:'Mandibular & maxillofacial reconstruction', short:'Jaw, orbit and midface',
+ {id:'maxfac', code:'PSI · 02', name:'Maxillofacial reconstruction', short:'Jaw, orbit and midface',
   tag:'The face rebuilt to the patient\'s own symmetry.',
   body:"Patient-specific plates and implants for reconstructing the mandible, maxilla, orbit and zygoma after tumour resection, trauma or congenital deformity. Each implant is designed from the patient's CT, often by mirroring the healthy side, so contour and occlusion are restored to plan. Mandibular plates are matched to the virtual surgical plan and our cutting guides, including fibula free-flap cases; orbital and midface implants restore the orbital floor, rim and cheek projection.",
   specs:[['Design input','CT · DICOM · virtual surgical plan'],['Regions','Mandible · maxilla · orbit · zygoma · midface'],['Implant types','Reconstruction plates · orbital floor and wall · zygomatic and midface implants'],['Design approach','Mirrored from the healthy side where available'],['Fixation','Screw positions planned into available bone'],['Pairs with','Resection, fibula harvest and positioning guides'],['Delivered with','Printed skull or mandible model'],['Approval','Surgeon design freeze before release']],
@@ -998,15 +1022,15 @@ CASES.forEach(([k, label], i) => {
 });
 
 /* process sticky steps */
-const steps = [...document.querySelectorAll('.step')], figs = [...document.querySelectorAll('#procVisual figure')];
+const steps = [...document.querySelectorAll('.step')], pvis = document.getElementById('procVisual');
 const pc = document.getElementById('procCount'), pbar = document.getElementById('procBar');
 const stepObs = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const i = +e.target.dataset.i;
   steps.forEach((s,k)=>s.classList.toggle('on', k===i));
-  figs.forEach((f,k)=>f.classList.toggle('on', k===i));
+  pvis.dataset.s = i;
   pc.textContent = `0${i+1} / 05`; pbar.style.width = ((i+1)/5*100)+'%';
-}), {rootMargin:'-40% 0px -45% 0px'});
+}), {rootMargin: matchMedia('(max-width:860px)').matches ? '-58% 0px -30% 0px' : '-40% 0px -45% 0px'});
 steps.forEach(s => stepObs.observe(s));
 
 /* materials chips */
