@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novassea | Patient-specific implants designed from CT, India</title>
-<meta name="description" content="Novassea designs patient-specific subperiosteal dental implants, plus cranial, TMJ, acetabular and pelvic implants and mandibular cutting guides from the patient's own CT data, for hospitals across India.">
+<meta name="description" content="Novassea designs patient-specific subperiosteal dental implants, mandibular and maxillofacial reconstruction, plus cranial, TMJ, acetabular and pelvic implants and mandibular cutting guides from the patient's own CT data, for hospitals across India.">
 <link rel="canonical" href="https://novassea.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://novassea.com/">
 <meta property="og:title" content="Novassea | Patient-specific implants">
-<meta property="og:description" content="Subperiosteal dental implants, plus cranial, TMJ, acetabular and pelvic reconstruction, designed from the patient's own scan. One patient, one design, one fit.">
+<meta property="og:description" content="Subperiosteal dental implants and mandibular and maxillofacial reconstruction, plus cranial, TMJ, acetabular and pelvic reconstruction, designed from the patient's own scan. One patient, one design, one fit.">
 <meta property="og:image" content="img/subperiosteal-hero.webp">
 <meta name="theme-color" content="#22383A">
 <link rel="icon" href="img/icon.png">
@@ -172,7 +172,7 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
 .chip:hover{border-color:var(--ink);transform:translateY(-1px)}
 .chip:active{transform:scale(.97)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.ilist{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+.ilist{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
 .itab{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px 18px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:transparent;cursor:pointer;transition:background .25s,opacity .3s,transform .25s var(--ease),border-color .25s}
 .itab .n{font-family:var(--mono);font-size:.74rem;color:var(--ink-3);display:flex;justify-content:space-between;align-items:center}
 .itab .t{font-weight:650;font-size:1.04rem;line-height:1.25}
@@ -564,7 +564,7 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="code" style="margin-bottom:14px">PATIENT-SPECIFIC IMPLANTS · 06 SYSTEMS</p>
+        <p class="code" style="margin-bottom:14px">PATIENT-SPECIFIC IMPLANTS · 07 SYSTEMS</p>
         <h2 id="imp-h" style="max-width:13ch">One patient. One design. One fit.</h2>
       </div>
       <p>For dental rehabilitation on deficient bone, severe bone loss, tumour resection, revision surgery, congenital deformity and post-traumatic defects. Pick a case type to see which implants answer it.</p>
@@ -664,11 +664,11 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
     <table class="mtable" id="mtable">
       <thead><tr><th scope="col">Material</th><th scope="col">Standard</th><th scope="col">Where it is used</th></tr></thead>
       <tbody>
-        <tr data-m="cranial tmj pelvic"><td>Ti-6Al-4V ELI (wrought)</td><td>ASTM F136 · ISO 5832-3</td><td>Cranial plates, fixation, condylar components, pelvic constructs</td></tr>
-        <tr data-m="dental acetabular pelvic"><td>Ti-6Al-4V ELI (powder bed fusion)</td><td>ASTM F3001</td><td>Patient-matched implants and porous lattice structures</td></tr>
-        <tr data-m="cranial"><td>Commercially pure titanium</td><td>ASTM F67 · Grades 2 / 4</td><td>Cranial mesh</td></tr>
+        <tr data-m="maxfac cranial tmj pelvic"><td>Ti-6Al-4V ELI (wrought)</td><td>ASTM F136 · ISO 5832-3</td><td>Maxillofacial and cranial plates, fixation, condylar components, pelvic constructs</td></tr>
+        <tr data-m="dental maxfac acetabular pelvic"><td>Ti-6Al-4V ELI (powder bed fusion)</td><td>ASTM F3001</td><td>Patient-matched implants and porous lattice structures</td></tr>
+        <tr data-m="maxfac cranial"><td>Commercially pure titanium</td><td>ASTM F67 · Grades 2 / 4</td><td>Cranial and orbital mesh</td></tr>
         <tr data-m="tmj"><td>Cobalt-chromium-molybdenum</td><td>ASTM F75 · ASTM F1537</td><td>TMJ condylar components and bearing surfaces</td></tr>
-        <tr data-m="cranial"><td>Implant-grade PEEK</td><td>ASTM F2026</td><td>Cranial implants and radiolucent components</td></tr>
+        <tr data-m="maxfac cranial"><td>Implant-grade PEEK</td><td>ASTM F2026</td><td>Cranial implants and radiolucent components</td></tr>
         <tr data-m="tmj acetabular"><td>UHMWPE</td><td>ASTM F648 · ISO 5834</td><td>TMJ fossa components and acetabular liners</td></tr>
         <tr data-m="jig"><td>Implant-grade polymer</td><td>Biocompatibility to ISO 10993</td><td>Surgical guides and cutting jigs</td></tr>
       </tbody>
@@ -755,6 +755,7 @@ h3{font-size:1.3rem;letter-spacing:-.015em;line-height:1.25}
           <select id="fimp" name="implant">
             <option value="Not sure yet">Not sure yet</option>
             <option>Subperiosteal dental implant</option>
+            <option>Mandibular &amp; maxillofacial reconstruction</option>
             <option>Cranial implant</option>
             <option>TMJ prosthesis</option>
             <option>Acetabular cup</option>
@@ -853,7 +854,15 @@ const IMPLANTS = [
   ind:'Severe jaw bone atrophy, edentulous patients unsuited to conventional dental implants, failed conventional or zygomatic implants, post-resection defects, cases where bone grafting is not an option.',
   tags:['dental','boneloss','tumour','revision'],
   imgs:[['maxillary-front','Bilateral titanium subperiosteal dental implants on a printed skull model'],['maxillary-model','Lattice subperiosteal dental implant seated on a printed jaw model']]},
- {id:'cranial', code:'PSI · 02', name:'Cranial implant', short:'Patient-matched cranioplasty',
+ {id:'maxfac', code:'PSI · 02', name:'Mandibular & maxillofacial reconstruction', short:'Jaw, orbit and midface',
+  tag:'The face rebuilt to the patient\'s own symmetry.',
+  body:"Patient-specific plates and implants for reconstructing the mandible, maxilla, orbit and zygoma after tumour resection, trauma or congenital deformity. Each implant is designed from the patient's CT, often by mirroring the healthy side, so contour and occlusion are restored to plan. Mandibular plates are matched to the virtual surgical plan and our cutting guides, including fibula free-flap cases; orbital and midface implants restore the orbital floor, rim and cheek projection.",
+  specs:[['Design input','CT · DICOM · virtual surgical plan'],['Regions','Mandible · maxilla · orbit · zygoma · midface'],['Implant types','Reconstruction plates · orbital floor and wall · zygomatic and midface implants'],['Design approach','Mirrored from the healthy side where available'],['Fixation','Screw positions planned into available bone'],['Pairs with','Resection, fibula harvest and positioning guides'],['Delivered with','Printed skull or mandible model'],['Approval','Surgeon design freeze before release']],
+  materials:'Ti-6Al-4V ELI (powder bed fusion) · Ti-6Al-4V ELI · Commercially pure titanium · Implant-grade PEEK', standards:'ASTM F3001 · ASTM F136 · ASTM F67 · ASTM F2026',
+  ind:'Mandibular and maxillary tumour resection, segmental mandibular defects, fibula free-flap reconstruction, orbital floor and wall fractures, zygomatic and midface trauma, post-traumatic and congenital facial asymmetry.',
+  tags:['tumour','trauma','congenital'],
+  imgs:[['mandible-recon','Patient-specific titanium reconstruction plate bridging a mandibular defect on a printed jaw model','c'],['maxillofacial-orbit','Patient-specific titanium orbital and zygomatic implant on a printed skull model','c']]},
+ {id:'cranial', code:'PSI · 03', name:'Cranial implant', short:'Patient-matched cranioplasty',
   tag:"Contour restored to the patient's own skull geometry.",
   body:"Cranioplasty implants designed from the patient's CT data to restore skull contour after decompressive craniectomy, trauma or tumour resection. The defect margin is modelled directly from the scan, so the implant seats against the bone edge without intra-operative shaping.",
   specs:[['Design input','CT · DICOM'],['Thickness','1.0 – 3.0 mm'],['Perforation','Drainage and fixation holes, planned'],['Fixation','Low-profile plates and screws, supplied'],['Delivered with','Printed skull model'],['Approval','Surgeon design freeze before release']],
@@ -861,7 +870,7 @@ const IMPLANTS = [
   ind:'Post-decompressive craniectomy, traumatic skull defects, tumour resection defects, congenital defects.',
   tags:['tumour','trauma','congenital'],
   imgs:[['cranial-light','Titanium mesh cranial implant seated on a printed skull model'],['cranial-views','Cranial implant on a skull model, four angles']]},
- {id:'tmj', code:'PSI · 03', name:'TMJ prosthesis', short:'Total joint replacement',
+ {id:'tmj', code:'PSI · 04', name:'TMJ prosthesis', short:'Total joint replacement',
   tag:'A joint built for one mandible.',
   body:"Two-component total temporomandibular joint replacement designed from the patient's CT data: a fossa component articulating against a condylar ramus component fixed to the mandible. Both are contoured to the patient's own bone, so screw trajectories and seating are planned rather than found on the table.",
   specs:[['Design input','CT · DICOM'],['Fossa component','UHMWPE on titanium backing'],['Condylar component','Co-Cr-Mo · titanium alloy'],['Fixation','2.0 / 2.7 mm screws, trajectories planned'],['Sides','Unilateral · bilateral'],['Delivered with','Printed mandible and skull base model, positioning guides'],['Approval','Surgeon design freeze before release']],
@@ -869,15 +878,15 @@ const IMPLANTS = [
   ind:'Ankylosis, degenerative joint disease, condylar resection, failed previous reconstruction, severe internal derangement.',
   tags:['revision','joint'],
   imgs:[['tmj','Custom TMJ prosthesis mounted on a printed mandible and skull base']]},
- {id:'acetabular', code:'PSI · 04', name:'Acetabular cup', short:'Custom acetabular reconstruction',
+ {id:'acetabular', code:'PSI · 05', name:'Acetabular cup', short:'Custom acetabular reconstruction',
   tag:'Fixation where the host bone is gone.',
   body:'Custom acetabular components, including triflange designs with iliac, ischial and pubic fixation, for severe bone loss and pelvic discontinuity where a hemispherical revision shell cannot hold. Screw holes go into the remaining host bone identified on the scan, and the bone-contacting surface carries a porous lattice for osseointegration.',
   specs:[['Design input','CT · DICOM'],['Configuration','Custom hemispherical · triflange'],['Bone interface','Porous lattice structure'],['Screw holes','Planned into remaining host bone'],['Bearing','UHMWPE · ceramic liner options'],['Defect classes','Paprosky II – III, pelvic discontinuity'],['Delivered with','Printed hemipelvis model, trial component, guides']],
   materials:'Ti-6Al-4V ELI (powder bed fusion) · UHMWPE · Ceramic', standards:'ASTM F3001 · ASTM F136 · ASTM F648',
   ind:'Revision arthroplasty with severe acetabular bone loss, pelvic discontinuity, failed prior reconstruction, tumour resection.',
   tags:['revision','boneloss','tumour'],
-  imgs:[['acetabular-triflange','Custom titanium triflange acetabular component','c'],['acetabular-lattice','Porous lattice acetabular cups','c']]},
- {id:'pelvic', code:'PSI · 05', name:'Custom pelvic implant', short:'Pelvic and periacetabular',
+  imgs:[['acetabular-cup','Custom acetabular cups with porous lattice shells and planned screw holes','c'],['acetabular-triflange','Custom titanium triflange acetabular component','c']]},
+ {id:'pelvic', code:'PSI · 06', name:'Custom pelvic implant', short:'Pelvic and periacetabular',
   tag:'Reconstruction where standard trays end.',
   body:"Patient-matched plates and reconstruction constructs for complex pelvic and periacetabular defects: tumour resection, malunion, and fractures whose geometry no pre-contoured plate follows. Each implant is designed against the patient's anatomy and verified case by case before release.",
   specs:[['Design input','CT · DICOM'],['Geometry','Patient-matched to defect'],['Bone interface','Porous lattice where required'],['Fixation','Multi-directional locking, trajectories planned'],['Verification','Case-specific design verification'],['Delivered with','Printed pelvis model, cutting and drill guides'],['Approval','Surgeon design freeze before release']],
@@ -885,7 +894,7 @@ const IMPLANTS = [
   ind:'Pelvic tumour resection and reconstruction, complex acetabular fractures, pelvic malunion, periacetabular defects.',
   tags:['tumour','trauma','boneloss'],
   imgs:[['pelvic','Printed trial model of a patient-matched pelvic implant']]},
- {id:'jig', code:'PSI · 06', name:'Mandibular cutting jig', short:'Patient-matched resection guides',
+ {id:'jig', code:'PSI · 07', name:'Mandibular cutting jig', short:'Patient-matched resection guides',
   tag:'The plan, transferred to the field.',
   body:"Patient-matched cutting and drilling guides that carry the virtual surgical plan into the operating field. They seat on the patient's own bone in one position only, so the planned osteotomy is reproduced rather than estimated. Supplied for mandibular resection and reconstruction, including fibula harvest guides for free-flap cases.",
   specs:[['Design input','CT · DICOM · virtual surgical plan'],['Features','Cut slots · drill sleeves · plate positioning'],['Seating','Bone-referenced, single-position fit'],['Set','Mandibular resection, fibula harvest and positioning guides'],['Delivered with','Printed mandible model, reconstruction plate where required'],['Supply','Sterile-ready'],['Approval','Surgeon design freeze before release']],
